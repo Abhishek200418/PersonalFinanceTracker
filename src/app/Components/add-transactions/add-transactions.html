@@ -1,0 +1,75 @@
+<div class="container mt-5">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">{{ editId ? 'Update Transaction' : 'Add Transaction' }}</h4>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="TransactionForm">
+
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input 
+            type="text" 
+            class="form-control"
+            placeholder="Enter transaction title"
+            formControlName="title">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Amount</label>
+          <input 
+            type="number" 
+            class="form-control"
+            placeholder="Enter amount"
+            formControlName="amount">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Type</label>
+          <input 
+            type="text" 
+            class="form-control"
+            placeholder="Income / Expense"
+            formControlName="type">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input 
+            type="text" 
+            class="form-control"
+            placeholder="Food, Salary, Bills etc..."
+            formControlName="category">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input 
+            type="date" 
+            class="form-control"
+            formControlName="Date">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Notes</label>
+          <textarea 
+            class="form-control"
+            rows="3"
+            placeholder="Enter description"
+            formControlName="text"></textarea>
+        </div>
+
+        <div class="text-end">
+          <button 
+            type="button" 
+            class="btn btn-success px-4"
+            (click)="SaveTransaction()">
+            {{ editId ? 'Update Transaction' : 'Add Transaction' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
